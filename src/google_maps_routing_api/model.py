@@ -134,6 +134,33 @@ class TransitTravelMode(ApiStrEnum):
     RAIL = "RAIL"
 
 
+class TransitVehicleType(ApiStrEnum):
+    """The type of vehicle used on a transit route.
+
+    See https://developers.google.com/maps/documentation/routes/reference/rest/v2/TopLevel/computeRoutes#transitvehicletype
+    """
+
+    TRANSIT_VEHICLE_TYPE_UNSPECIFIED = "TRANSIT_VEHICLE_TYPE_UNSPECIFIED"
+    BUS = "BUS"
+    CABLE_CAR = "CABLE_CAR"
+    COMMUTER_TRAIN = "COMMUTER_TRAIN"
+    FERRY = "FERRY"
+    FUNICULAR = "FUNICULAR"
+    GONDOLA_LIFT = "GONDOLA_LIFT"
+    HEAVY_RAIL = "HEAVY_RAIL"
+    HIGH_SPEED_TRAIN = "HIGH_SPEED_TRAIN"
+    INTERCITY_BUS = "INTERCITY_BUS"
+    LONG_DISTANCE_TRAIN = "LONG_DISTANCE_TRAIN"
+    METRO_RAIL = "METRO_RAIL"
+    MONORAIL = "MONORAIL"
+    OTHER = "OTHER"
+    RAIL = "RAIL"
+    SHARE_TAXI = "SHARE_TAXI"
+    SUBWAY = "SUBWAY"
+    TRAM = "TRAM"
+    TROLLEYBUS = "TROLLEYBUS"
+
+
 @dataclass
 class LocalizedText(BaseModel):
     """Localized variant of a text in a particular language."""
@@ -185,11 +212,98 @@ class NavigationInstruction(BaseModel):
 
 
 @dataclass
+class TransitStop(BaseModel):
+    """Information about a transit stop."""
+
+    name: str | None = None
+    """The name of the transit stop."""
+
+
+@dataclass
+class TransitStopDetails(BaseModel):
+    """Details about the transit stops of a step."""
+
+    arrival_stop: TransitStop | None = field(default=None, metadata={"alias": "arrivalStop"})
+    """The stop where the vehicle arrives at the end of the step."""
+
+    arrival_time: datetime.datetime | None = field(default=None, metadata={"alias": "arrivalTime"})
+    """The estimated time of arrival for the step."""
+
+    departure_stop: TransitStop | None = field(default=None, metadata={"alias": "departureStop"})
+    """The stop where the vehicle departs at the start of the step."""
+
+    departure_time: datetime.datetime | None = field(default=None, metadata={"alias": "departureTime"})
+    """The estimated time of departure for the step."""
+
+
+@dataclass
+class TransitVehicle(BaseModel):
+    """Information about a vehicle used in transit routes."""
+
+    name: LocalizedText | None = None
+    """The name of this vehicle, capitalized."""
+
+    type: TransitVehicleType | None = None
+    """The type of vehicle used."""
+
+
+@dataclass
+class TransitLine(BaseModel):
+    """Information about a transit line."""
+
+    name: str | None = None
+    """The full name of this transit line, for example "8 Avenue Local"."""
+
+    name_short: str | None = field(default=None, metadata={"alias": "nameShort"})
+    """The short name of this transit line, normally a line number such as "M7" or "355"."""
+
+    vehicle: TransitVehicle | None = None
+    """The type of vehicle that operates on this transit line."""
+
+
+@dataclass
+class RouteLegStepTransitDetails(BaseModel):
+    """Additional information for a step related to transit routes."""
+
+    stop_details: TransitStopDetails | None = field(default=None, metadata={"alias": "stopDetails"})
+    """Information about the arrival and departure stops for the step."""
+
+    headsign: str | None = None
+    """The direction in which to travel on this line, as marked on the vehicle or at the departure stop."""
+
+    headway: datetime.timedelta | None = field(
+        default=None, metadata={"deserialize": _parse_duration, "serialize": _serialize_duration}
+    )
+    """The expected time between departures from the same stop at this time."""
+
+    transit_line: TransitLine | None = field(default=None, metadata={"alias": "transitLine"})
+    """Information about the transit line used in this step."""
+
+    stop_count: int | None = field(default=None, metadata={"alias": "stopCount"})
+    """The number of stops from the departure to the arrival stop, including the arrival stop."""
+
+
+@dataclass
 class RouteLegStep(BaseModel):
     """A leg step, the smallest unit of a route."""
 
+    distance_meters: int | None = field(default=None, metadata={"alias": "distanceMeters"})
+    """The travel distance of this step, in meters."""
+
+    static_duration: datetime.timedelta | None = field(
+        default=None,
+        metadata={"alias": "staticDuration", "deserialize": _parse_duration, "serialize": _serialize_duration},
+    )
+    """The duration of travel through this step without taking traffic conditions into consideration."""
+
     navigation_instruction: NavigationInstruction | None = field(default=None, metadata={"alias": "navigationInstruction"})
     """The navigation instructions for this step."""
+
+    travel_mode: TravelMode | None = field(default=None, metadata={"alias": "travelMode"})
+    """The travel mode used for this step."""
+
+    transit_details: RouteLegStepTransitDetails | None = field(default=None, metadata={"alias": "transitDetails"})
+    """Details pertaining to this step if the travel mode is TRANSIT."""
 
 
 @dataclass

@@ -1,0 +1,249 @@
+{
+  "routes": [
+    {
+      "legs": [
+        {
+          "steps": [
+            {
+              "staticDuration": "486s",
+              "travelMode": "WALK"
+            },
+            {
+              "staticDuration": "101s",
+              "travelMode": "WALK"
+            },
+            {
+              "staticDuration": "2220s",
+              "transitDetails": {
+                "stopDetails": {
+                  "arrivalStop": {
+                    "name": "Santa Clara & 1st",
+                    "location": {
+                      "latLng": {
+                        "latitude": 37.3363126,
+                        "longitude": -121.89002450000001
+                      }
+                    }
+                  },
+                  "arrivalTime": "2026-12-05T13:54:56Z",
+                  "departureStop": {
+                    "name": "El Camino & Castro",
+                    "location": {
+                      "latLng": {
+                        "latitude": 37.38509320000001,
+                        "longitude": -122.0830556
+                      }
+                    }
+                  },
+                  "departureTime": "2026-12-05T13:20:00Z"
+                },
+                "localizedValues": {
+                  "arrivalTime": {
+                    "time": {
+                      "text": "5:54\u202fAM"
+                    },
+                    "timeZone": "America/Los_Angeles"
+                  },
+                  "departureTime": {
+                    "time": {
+                      "text": "5:20\u202fAM"
+                    },
+                    "timeZone": "America/Los_Angeles"
+                  }
+                },
+                "headsign": "Eastridge",
+                "transitLine": {
+                  "agencies": [
+                    {
+                      "name": "VTA",
+                      "phoneNumber": "+1 408-321-2300",
+                      "uri": "https://www.vta.org/"
+                    }
+                  ],
+                  "name": "Palo Alto TC - Eastridge",
+                  "uri": "https://www.vta.org/go/routes/22",
+                  "color": "#e4002b",
+                  "nameShort": "22",
+                  "textColor": "#ffffff",
+                  "vehicle": {
+                    "name": {
+                      "text": "Bus"
+                    },
+                    "type": "BUS",
+                    "iconUri": "//maps.gstatic.com/mapfiles/transit/iw2/6/bus2.png"
+                  }
+                },
+                "stopCount": 48
+              },
+              "travelMode": "TRANSIT"
+            },
+            {
+              "staticDuration": "660s",
+              "transitDetails": {
+                "stopDetails": {
+                  "arrivalStop": {
+                    "name": "Berryessa Transit Center",
+                    "location": {
+                      "latLng": {
+                        "latitude": 37.369822,
+                        "longitude": -121.87496999999999
+                      }
+                    }
+                  },
+                  "arrivalTime": "2026-12-05T14:13:00Z",
+                  "departureStop": {
+                    "name": "Santa Clara & 1st",
+                    "location": {
+                      "latLng": {
+                        "latitude": 37.3363126,
+                        "longitude": -121.89002450000001
+                      }
+                    }
+                  },
+                  "departureTime": "2026-12-05T14:02:00Z"
+                },
+                "localizedValues": {
+                  "arrivalTime": {
+                    "time": {
+                      "text": "6:13\u202fAM"
+                    },
+                    "timeZone": "America/Los_Angeles"
+                  },
+                  "departureTime": {
+                    "time": {
+                      "text": "6:02\u202fAM"
+                    },
+                    "timeZone": "America/Los_Angeles"
+                  }
+                },
+                "headsign": "Rapid Berryessa Bart",
+                "transitLine": {
+                  "agencies": [
+                    {
+                      "name": "VTA",
+                      "phoneNumber": "+1 408-321-2300",
+                      "uri": "https://www.vta.org/"
+                    }
+                  ],
+                  "name": "San Jose Diridon - Berryessa BART",
+                  "uri": "https://www.vta.org/go/routes/rapid-500",
+                  "color": "#e4002b",
+                  "nameShort": "Rapid 500",
+                  "textColor": "#ffffff",
+                  "vehicle": {
+                    "name": {
+                      "text": "Bus"
+                    },
+                    "type": "BUS",
+                    "iconUri": "//maps.gstatic.com/mapfiles/transit/iw2/6/bus2.png"
+                  }
+                },
+                "stopCount": 3
+              },
+              "travelMode": "TRANSIT"
+            },
+            {
+              "staticDuration": "69s",
+              "travelMode": "WALK"
+            },
+            {
+              "staticDuration": "15s",
+              "travelMode": "WALK"
+            },
+            {
+              "staticDuration": "13s",
+              "travelMode": "WALK"
+            },
+            {
+              "staticDuration": "56s",
+              "travelMode": "WALK"
+            },
+            {
+              "staticDuration": "3900s",
+              "transitDetails": {
+                "stopDetails": {
+                  "arrivalStop": {
+                    "name": "Montgomery",
+                    "location": {
+                      "latLng": {
+                        "latitude": 37.7893693,
+                        "longitude": -122.4013817
+                      }
+                    }
+                  },
+                  "arrivalTime": "2026-12-05T15:26:00Z",
+                  "departureStop": {
+                    "name": "Berryessa / North San Jose",
+                    "location": {
+                      "latLng": {
+                        "latitude": 37.368469999999995,
+                        "longitude": -121.87476
+                      }
+                    }
+                  },
+                  "departureTime": "2026-12-05T14:21:00Z"
+                },
+                "localizedValues": {
+                  "arrivalTime": {
+                    "time": {
+                      "text": "7:26\u202fAM"
+                    },
+                    "timeZone": "America/Los_Angeles"
+                  },
+                  "departureTime": {
+                    "time": {
+                      "text": "6:21\u202fAM"
+                    },
+                    "timeZone": "America/Los_Angeles"
+                  }
+                },
+                "headsign": "Daly City",
+                "transitLine": {
+                  "agencies": [
+                    {
+                      "name": "Bay Area Rapid Transit",
+                      "phoneNumber": "+1 510-464-6000",
+                      "uri": "https://www.bart.gov/"
+                    }
+                  ],
+                  "name": "Berryessa/North San Jose to Daly City",
+                  "uri": "https://www.bart.gov/schedules/bylineresults?route=5",
+                  "color": "#339933",
+                  "nameShort": "Green-S",
+                  "textColor": "#ffffff",
+                  "vehicle": {
+                    "name": {
+                      "text": "Subway"
+                    },
+                    "type": "SUBWAY",
+                    "iconUri": "//maps.gstatic.com/mapfiles/transit/iw2/6/subway2.png",
+                    "localIconUri": "//maps.gstatic.com/mapfiles/transit/iw2/6/us-sf-bart.png"
+                  }
+                },
+                "stopCount": 14
+              },
+              "travelMode": "TRANSIT"
+            }
+          ]
+        }
+      ],
+      "distanceMeters": 99934,
+      "duration": "8147s",
+      "staticDuration": "8147s",
+      "localizedValues": {
+        "distance": {
+          "text": "99.9 km"
+        },
+        "duration": {
+          "text": "2 hours 16 mins"
+        },
+        "staticDuration": {
+          "text": "2 hours 16 mins"
+        },
+        "transitFare": {
+          "text": "$12.45"
+        }
+      }
+    }
+  ]
+}
