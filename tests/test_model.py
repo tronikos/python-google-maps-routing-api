@@ -187,10 +187,23 @@ def test_parses_transit_steps() -> None:
     assert details.transit_line is not None
     assert details.transit_line.name == "Palo Alto TC - Eastridge"
     assert details.transit_line.name_short == "22"
+    assert details.transit_line.uri == "https://www.vta.org/go/routes/22"
+    assert details.transit_line.color == "#e4002b"
+    assert details.transit_line.text_color == "#ffffff"
+    assert details.transit_line.icon_uri is None
     assert details.transit_line.vehicle is not None
     assert details.transit_line.vehicle.type is TransitVehicleType.BUS
     assert details.transit_line.vehicle.name is not None
     assert details.transit_line.vehicle.name.text == "Bus"
+    assert details.transit_line.vehicle.icon_uri == "//maps.gstatic.com/mapfiles/transit/iw2/6/bus2.png"
+    assert details.transit_line.vehicle.local_icon_uri is None
+
+    subway = steps[-1].transit_details
+    assert subway is not None
+    assert subway.transit_line is not None
+    assert subway.transit_line.vehicle is not None
+    assert subway.transit_line.vehicle.type is TransitVehicleType.SUBWAY
+    assert subway.transit_line.vehicle.local_icon_uri == "//maps.gstatic.com/mapfiles/transit/iw2/6/us-sf-bart.png"
 
 
 def test_transit_steps_round_trip() -> None:
@@ -208,3 +221,24 @@ def test_parse_headway() -> None:
     details = parsed.routes[0].legs[0].steps[0].transit_details
     assert details is not None
     assert details.headway == datetime.timedelta(seconds=600)
+    assert parsed.to_dict()["routes"][0]["legs"][0]["steps"][0]["transitDetails"]["headway"] == "600s"
+
+
+def test_step_distance_meters() -> None:
+    """Test the distance of a step parses and serializes."""
+    parsed = ComputeRoutesResponse.from_dict({"routes": [{"legs": [{"steps": [{"distanceMeters": 594}]}]}]})
+
+    assert parsed.routes[0].legs[0].steps[0].distance_meters == 594
+    assert parsed.to_dict()["routes"][0]["legs"][0]["steps"][0]["distanceMeters"] == 594
+
+
+def test_trip_short_text() -> None:
+    """Test the trip short text of a transit step parses and serializes."""
+    parsed = ComputeRoutesResponse.from_dict(
+        {"routes": [{"legs": [{"steps": [{"transitDetails": {"tripShortText": "538"}}]}]}]}
+    )
+
+    details = parsed.routes[0].legs[0].steps[0].transit_details
+    assert details is not None
+    assert details.trip_short_text == "538"
+    assert parsed.to_dict()["routes"][0]["legs"][0]["steps"][0]["transitDetails"]["tripShortText"] == "538"

@@ -246,6 +246,12 @@ class TransitVehicle(BaseModel):
     type: TransitVehicleType | None = None
     """The type of vehicle used."""
 
+    icon_uri: str | None = field(default=None, metadata={"alias": "iconUri"})
+    """The URI for an icon associated with this vehicle type."""
+
+    local_icon_uri: str | None = field(default=None, metadata={"alias": "localIconUri"})
+    """The URI for the icon associated with this vehicle type, based on the local transport signage."""
+
 
 @dataclass
 class TransitLine(BaseModel):
@@ -254,8 +260,20 @@ class TransitLine(BaseModel):
     name: str | None = None
     """The full name of this transit line, for example "8 Avenue Local"."""
 
+    uri: str | None = None
+    """The URI for this transit line as provided by the transit agency."""
+
+    color: str | None = None
+    """The color commonly used in signage for this line, represented in hexadecimal."""
+
+    icon_uri: str | None = field(default=None, metadata={"alias": "iconUri"})
+    """The URI for the icon associated with this line."""
+
     name_short: str | None = field(default=None, metadata={"alias": "nameShort"})
     """The short name of this transit line, normally a line number such as "M7" or "355"."""
+
+    text_color: str | None = field(default=None, metadata={"alias": "textColor"})
+    """The color commonly used in text on signage for this line, represented in hexadecimal."""
 
     vehicle: TransitVehicle | None = None
     """The type of vehicle that operates on this transit line."""
@@ -281,6 +299,9 @@ class RouteLegStepTransitDetails(BaseModel):
 
     stop_count: int | None = field(default=None, metadata={"alias": "stopCount"})
     """The number of stops from the departure to the arrival stop, including the arrival stop."""
+
+    trip_short_text: str | None = field(default=None, metadata={"alias": "tripShortText"})
+    """The text that appears in schedules and sign boards to identify a transit trip to passengers."""
 
 
 @dataclass
